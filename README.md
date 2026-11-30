@@ -115,7 +115,7 @@ assume you can solve them without showing up to the lab sessions.
 
 ##### Monday
 
-* **Theme**: Pointer Structures
+* **Theme**: [Pointer Structures](slides/L5-pointer-structures.pdf)
 
 * **Material**:
 
