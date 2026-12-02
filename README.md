@@ -127,7 +127,7 @@ assume you can solve them without showing up to the lab sessions.
 
 ##### Wednesday
 
-* **Theme:** Fun with monoids
+* **Theme:** [Fun with monoids](slides/L6-fun-with-monoids.pdf)
 
 * **Material**:
 
