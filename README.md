@@ -137,7 +137,7 @@ assume you can solve them without showing up to the lab sessions.
 
 ##### Monday
 
-* **Theme**: Part I: Automatic Differentiation
+* **Theme**: [Part I: Automatic Differentiation](slides/L7and8-AD.pdf)
 
 * **Facultative Material** consists of several papers:
 
@@ -151,7 +151,7 @@ assume you can solve them without showing up to the lab sessions.
 
 ##### Wednesday
 
-* **Theme**: Part II: Automatic Differentiation
+* **Theme**: [Part II: Automatic Differentiation](slides/L7and8-AD.pdf)
 
 * **Facultative Material**:
 
