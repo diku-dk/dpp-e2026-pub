@@ -161,11 +161,11 @@ assume you can solve them without showing up to the lab sessions.
 
 ##### Monday
 
-* **Theme**: ISPC (maybe)
+* **Theme**: Vector AD and calculating Jacobians by graph colouring
 
 * **Material**:
 
-  * [ispc: A SPMD Compiler for High-Performance CPU Programming](material/week5/ispc_inpar_2012.pdf)
+  * [What colour is your Jacobian?](https://www.cs.purdue.edu/homes/apothen/Papers/sirev2005.pdf/) (only sections 1-3)
 
   * [Exercises](material/week5/exercises)
 
