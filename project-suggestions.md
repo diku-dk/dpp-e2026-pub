@@ -123,7 +123,7 @@ some research on your own. Here are some resources:
 
 * [A paper about OpenMP implementations of graph colouring.](https://onlinelibrary.wiley.com/doi/abs/10.1002/1096-9128%28200010%2912%3A12%3C1131%3A%3AAID-CPE528%3E3.0.CO%3B2-2)
 
-* [COLPACK](https://cscapes.cs.purdue.edu/coloringpage/), a collection of graph
+* [ColPack](https://cscapes.cs.purdue.edu/coloringpage/), a collection of graph
   colouring routines specifically intended for AD - likely a good source of
   problems, but the algorithms may not be suitable.
 
