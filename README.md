@@ -167,8 +167,6 @@ assume you can solve them without showing up to the lab sessions.
 
   * [What colour is your Jacobian?](https://www.cs.purdue.edu/homes/apothen/Papers/sirev2005.pdf/) (only sections 1-3)
 
-  * [Exercises](material/week5/exercises)
-
 ##### Wednesday
 
 * **Theme**: Introduction to Polyhedral Analysis
