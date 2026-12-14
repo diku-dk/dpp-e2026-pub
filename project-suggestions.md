@@ -45,7 +45,7 @@ computational geometry:
 For those that have not chosen this problem in the PMPH course, you are welcome to solve [the rank-k search problem](material/rank-search-k/Project-RankSearch-k.pdf).
 
 
-## Project Related to Automatic Differentiation
+## Automatic differentiation of Minpack-2
 
 [Minpack-2](material-projects/Mpack-2/Minpack-2.pdf) is a collection
 of problems that require computation of derivatives. The
@@ -104,3 +104,55 @@ Your project should contain:
 - a systematic evaluation of performance that demonstrates the extent to which each specialization (implementation) utilizes the hardware and compares the performance across different optimization recipes of the same stencil program; this refers both to Halide programs and your CUDA implementation. You should probably use a normalized memory throughput (GB/sec) to measure performance (or the roofline model).
 
 - a presentation of the CUDA code that implements each of the chosen examples/benchmarks, which includes the rationale of how this specialization was obtained and where does it fit in the optimization space.  It is fine for readability to use C-like pseudocode in which you annotate with comments which loops form the grid, which loops form the CUDA block of threads, which loops are sequential, which buffers are allocated in shared memory and which are in global memory (for GPU).
+
+## Data-parallel graph colouring
+
+One way to efficiently compute sparse Jacobians is to determine sets of
+structurally orthogonal rows or columns. In lecture 9, we saw that this can be
+done by distance-2 colouring of a bipartite graph. Unfortunately, the [most
+efficient graph colouring algorithm we currently have In
+Futhark](https://github.com/diku-dk/autodiff/blob/ec6663b28d0c962e826e992ddf067a5384b834c2/lib/github.com/diku-dk/autodiff/partial_d2_coloring.fut)
+is entirely sequential. This project is about implementing a hopefully more
+efficient parallel alternative. While the intended goal of this algorithm is in
+the context of AD, this project itself does not involve any AD.
+
+Neither Cosmin nor Troels are experts in graph colouring, so you will have to do
+some research on your own. Here are some resources:
+
+* [NVIDIA blog post about graph colouring on GPU.](https://developer.nvidia.com/blog/graph-coloring-more-parallelism-for-incomplete-lu-factorization/)
+
+* [A paper about OpenMP implementations of graph colouring.](https://onlinelibrary.wiley.com/doi/abs/10.1002/1096-9128%28200010%2912%3A12%3C1131%3A%3AAID-CPE528%3E3.0.CO%3B2-2)
+
+* [COLPACK](https://cscapes.cs.purdue.edu/coloringpage/), a collection of graph
+  colouring routines specifically intended for AD - likely a good source of
+  problems, but the algorithms may not be suitable.
+
+## Principled automatic differentiation
+
+This project concerns taking existing Futhark implementations of AD problems,
+such as [the ones from
+GradBench](https://github.com/gradbench/gradbench/tree/main/tools/futhark),
+which make use of hand-written `jvp`/`vjp` and manually constructed seed
+vectors, and replace this ad-hoc code with some of the systematic machinery
+discussed in lecture 9. This will likely involve augmenting or replacing some of
+the machinery, as it has not been [used in
+anger](https://en.wiktionary.org/wiki/in_anger#English) before. You should also
+attempt to use vector AD, and explain when and why it does not result in
+performance improvements.
+
+## Monoidal aggregation of CSV files
+
+Martin Elsman is currently working on [monoidal aggregation of JSON
+objects](https://github.com/diku-dk/monoidal/blob/main/lib/github.com/diku-dk/monoidal/json_ex.fut)
+in the [github.com/diku-dk/monoidal](https://github.com/diku-dk/monoidal)
+library. There the main challenge is handling nested objects. This project is
+about performing aggregation over CSV files. For example, we might want to take
+the average of all values from column 3. Here the challenge is identifying which
+column is number 3, as this cannot be determined until we know which column is
+first, which is not known until we see a preceding linebreak or the beginning of
+the input.
+
+The project is not about handling every quirk of CSV. For example, it may be
+fine to not support quoted fields. The project is about defining a small
+combinator library for expressing CSV aggregation, and solving the ambiguity
+problem for column offsets.
