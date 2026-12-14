@@ -161,7 +161,7 @@ assume you can solve them without showing up to the lab sessions.
 
 ##### Monday
 
-* **Theme**: Vector AD and calculating Jacobians by graph colouring
+* **Theme**: [Vector AD and calculating Jacobians by graph colouring](slides/L9-ad-vector-and-sparse.pdf)
 
 * **Material**:
 
