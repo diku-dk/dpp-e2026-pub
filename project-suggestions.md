@@ -40,14 +40,17 @@ computational geometry:
 
 * [delaunayRefine](https://cmuparlay.github.io/pbbsbench/benchmarks/delaunayRefine.html)
 
+<!-- 
+
 ## Batched Rank-k Search
 
 For those that have not chosen this problem in the PMPH course, you are welcome to solve [the rank-k search problem](material/rank-search-k/Project-RankSearch-k.pdf).
 
+-->
 
 ## Automatic differentiation of Minpack-2
 
-[Minpack-2](material-projects/Mpack-2/Minpack-2.pdf) is a collection
+[Minpack-2](material/group-project/Mpack-2/Minpack-2.pdf) is a collection
 of problems that require computation of derivatives. The
 implementation language is Fortran, and each problem implementation
 has options for computing the primal (original program), or/and the
@@ -63,7 +66,7 @@ Many of the Minpack-2 primals result in sparse Jacobians or Hessians
 (i.e., the second-order derivative); hence the last step is to
 visualize/characterize the sparsity of the differentiated code. [Here
 is a paper that shows the sparsity of a several applications from
-Minpack-2](material-projects/Mpack-2/Efficient_Computation_of_Gradients_and_Jacobians_b.pdf)
+Minpack-2](material/group-project/Mpack-2/Efficient_Computation_of_Gradients_and_Jacobians_b.pdf)
 
 A "project outside the scope" with the same goal, but which did not
 reach the visualization goal is available
@@ -74,6 +77,26 @@ information (inside).
 Bonus: if time permits, you may try to optimize the computation, e.g.,
 by packing in a safe way several unit vectors into a denser
 representation that contains several one entries.
+
+## Flattening the irregular parallelism of an "almost-tail recursive" algorithm
+
+As the title says, this project theme refers to focusing on flattening irregular parallelism of an "almost-tail recursive" algorithm, i.e., in which the divide-and-conquer recursive call can only be followed by applying an associative operator (such as concatenation) to the partial results obtained from it. Our interaction with the AI has revealed a number of such algorithms, see [these quickly assembled notes](material/group-project/flattening/possible-divconq-applications.md). You are welcome to pick one from the list, or find your own favorite one (but not QuickSort or QuickHull). You are also welcome to use AI to derive the sequential pseudocode of the chosen algorithm (but not for flattening purposes).
+
+You will then document and implement several versions of it:
+
+1. One that is aimed at being closest to the high-level algorithm specification (nicest expression), e.g., a nested implementation in Haskel using lists of lists that highlights the "almost-tail-recursive" divide0-and-conquer structure. 
+
+2. Others that are obtained by flattening irregular parallelism, and may benefit from "reason-as-a-human" optimizations.
+
+Remember to:
+
+- reason about the parallel complexity of each implementation, 
+
+- cleanly explain how it was derived, 
+
+- reason about constant-time optimizations and the tradeoff space and
+
+- to demonstrate and discuss the performance of your implementations (outside of the Haskel one, which is very slow). If you can find an efficient parallel (or at least sequential) baseline, than you can compare with that. Otherwise, if no such baseline is usable without too much effort, maybe write a sequential C version in the most efficient way that you can. (You may also use AI in building an efficient baseline.)
 
 ## Halide (this project involves some CUDA)
 
