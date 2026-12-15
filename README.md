@@ -169,7 +169,7 @@ assume you can solve them without showing up to the lab sessions.
 
 ##### Wednesday
 
-* **Theme**: Introduction to Polyhedral Analysis
+* **Theme**: [Introduction to Polyhedral Analysis](slides/L10-polyhedral.pdf)
 
 * **Demo Code**
 
