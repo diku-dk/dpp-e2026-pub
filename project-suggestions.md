@@ -175,6 +175,31 @@ column is number 3, as this cannot be determined until we know which column is
 first, which is not known until we see a preceding linebreak or the beginning of
 the input.
 
+## Connected Components
+
+Greiner [1] compared several data-parallel algorithms for finding
+connected components in a graph, implemented in NESL: Shiloach-Vishkin,
+Awerbuch-Shiloach, a randomised contraction algorithm, and a hybrid.
+This project is about implementing these algorithms in Futhark and
+replicating the study on a modern GPU, to see whether the conclusions
+still hold.  It would be interesting to benchmark the implementations
+on graphs with different structure, e.g. random graphs versus graphs
+with large diameter.  You are also welcome to consider other
+connectivity algorithms, such as the linear-work algorithm by Shun,
+Dhulipala and Blelloch [2], if they can be implemented in Futhark;
+figuring out whether they can is part of the project.
+
+[1] John Greiner. 1994. A Comparison of Data-Parallel Algorithms for
+Connected Components. In Proceedings of the 6th ACM Symposium on
+Parallel Algorithms and Architectures (SPAA '94), 16–25.
+https://www.cs.cmu.edu/afs/cs.cmu.edu/project/scandal/public/papers/concomp-spaa94.html
+
+[2] Julian Shun, Laxman Dhulipala, and Guy Blelloch. 2014. A Simple
+and Practical Linear-Work Parallel Algorithm for Connectivity. In
+Proceedings of the 26th ACM Symposium on Parallelism in Algorithms and
+Architectures (SPAA '14), 143–153.
+https://doi.org/10.1145/2612669.2612692
+
 The project is not about handling every quirk of CSV. For example, it may be
 fine to not support quoted fields. The project is about defining a small
 combinator library for expressing CSV aggregation, and solving the ambiguity
