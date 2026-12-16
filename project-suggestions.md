@@ -240,3 +240,51 @@ benchmarked.
 Modugno. List Ranking and Parallel Tree Contraction. In John Reif,
 editor, Synthesis of Parallel Algorithms, pp. 115–194, Morgan
 Kaufmann, 1993. https://www.cs.cmu.edu/~glmiller/Publications/Papers/ReMiMo93.pdf
+
+## Data-Parallel Operations on Syntax Trees
+
+Matching parentheses can be done in parallel by computing nesting
+depths with a scan and then using previous smaller or equal element
+to find each closing parenthesis's match (see [this blog
+post](https://liljedue.dk/blog/parallel-parentheses-matching/)).
+Similar techniques can be used to implement operations on abstract
+syntax trees in parallel, working on a flat representation of the
+tree, e.g. for a small language like:
+
+```futhark
+type vname = i64  -- name of a variable
+type e = i64      -- index of a subexpression
+
+type exp =
+    #num i64
+  | #var vname
+  | #add e e
+  | #mul e e
+  | #let vname e e  -- let x = e1 in e2
+```
+
+where a program is an array `[n]exp`.  This project is about
+implementing a few operations on such syntax trees in Futhark.
+Examples are:
+
+* Name resolution: matching each use of a variable with the nearest
+  enclosing binder of the same name, e.g. using previous smaller
+  element, detecting unbound variables, and possibly converting the
+  program to de Bruijn indices.
+
+* Pretty printing: producing the formatted program as a string, e.g.
+  building on [this blog
+  post](https://futhark-lang.org/blog/2026-06-18-data-parallel-pretty-printing.html).
+
+* Type inference: if the language is extended with more types, e.g.
+  booleans or functions, constraints can be generated for every node
+  in parallel and solved using a parallel
+  [union-find](https://github.com/diku-dk/containers/blob/main/lib/github.com/diku-dk/containers/set/unionfind.fut).
+  Note that the time complexities stated in the union-find
+  documentation may not be correct.
+
+* An operation of your own choice, e.g. constant folding or evaluating
+  the program.
+
+You should evaluate the performance of your implementations against
+simple sequential implementations.
