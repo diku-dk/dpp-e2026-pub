@@ -74,6 +74,8 @@ reach the visualization goal is available
 perhaps you will find it useful at least for the Minpack-2 related
 information (inside).
 
+[Here is a link to the MinPack-2 benchmark.](https://ftp.mcs.anl.gov/pub/MINPACK-2/) 
+
 Bonus: if time permits, you may try to optimize the computation, e.g.,
 by packing in a safe way several unit vectors into a denser
 representation that contains several one entries.
