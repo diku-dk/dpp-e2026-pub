@@ -175,6 +175,11 @@ column is number 3, as this cannot be determined until we know which column is
 first, which is not known until we see a preceding linebreak or the beginning of
 the input.
 
+The project is not about handling every quirk of CSV. For example, it may be
+fine to not support quoted fields. The project is about defining a small
+combinator library for expressing CSV aggregation, and solving the ambiguity
+problem for column offsets.
+
 ## Connected Components
 
 Greiner [1] compared several data-parallel algorithms for finding
@@ -199,8 +204,3 @@ and Practical Linear-Work Parallel Algorithm for Connectivity. In
 Proceedings of the 26th ACM Symposium on Parallelism in Algorithms and
 Architectures (SPAA '14), 143–153.
 https://doi.org/10.1145/2612669.2612692
-
-The project is not about handling every quirk of CSV. For example, it may be
-fine to not support quoted fields. The project is about defining a small
-combinator library for expressing CSV aggregation, and solving the ambiguity
-problem for column offsets.
