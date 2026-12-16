@@ -179,3 +179,110 @@ The project is not about handling every quirk of CSV. For example, it may be
 fine to not support quoted fields. The project is about defining a small
 combinator library for expressing CSV aggregation, and solving the ambiguity
 problem for column offsets.
+
+## Connected Components
+
+Greiner [1] compared several data-parallel algorithms for finding
+connected components in a graph, implemented in NESL: Shiloach-Vishkin,
+Awerbuch-Shiloach, a randomised contraction algorithm, and a hybrid.
+This project is about implementing these algorithms in Futhark and
+replicating the study on a modern GPU, to see whether the conclusions
+still hold.  It would be interesting to benchmark the implementations
+on graphs with different structure, e.g. random graphs versus graphs
+with large diameter.  You are also welcome to consider other
+connectivity algorithms, such as the linear-work algorithm by Shun,
+Dhulipala and Blelloch [2], if they can be implemented in Futhark;
+figuring out whether they can is part of the project.
+
+[1] John Greiner. 1994. A Comparison of Data-Parallel Algorithms for
+Connected Components. In Proceedings of the 6th ACM Symposium on
+Parallel Algorithms and Architectures (SPAA '94), 16–25.
+https://www.cs.cmu.edu/afs/cs.cmu.edu/project/scandal/public/papers/concomp-spaa94.html
+
+[2] Julian Shun, Laxman Dhulipala, and Guy Blelloch. 2014. A Simple
+and Practical Linear-Work Parallel Algorithm for Connectivity. In
+Proceedings of the 26th ACM Symposium on Parallelism in Algorithms and
+Architectures (SPAA '14), 143–153.
+https://doi.org/10.1145/2612669.2612692
+
+## Parallel Tree Contraction Library
+
+Parallel tree contraction [1] is a general technique for computing on
+trees in parallel, by repeatedly removing leaves (RAKE) and shortening
+chains (COMPRESS) until only the root is left.  Many tree problems can
+be solved this way, as long as the partially applied operations can be
+represented as data and composed.  Examples include evaluating
+arithmetic expressions, computing the height of every vertex, finding
+the maximum value among each vertex's ancestors, maximum independent
+set on trees, and as a building block in graph algorithms such as
+biconnectivity.
+
+This project is about making a Futhark library for parallel tree
+contraction, parameterised over such a class of functions, e.g.
+something like:
+
+```futhark
+module type unary_class = {
+  type v
+  type f  -- data representation of v -> v
+  val compose : f -> f -> f
+  val apply : f -> v -> v
+  ...
+}
+```
+
+The library should be demonstrated on a few of these applications and
+benchmarked.
+
+[1] Margaret Reid-Miller, Gary L. Miller, and Francesmary
+Modugno. List Ranking and Parallel Tree Contraction. In John Reif,
+editor, Synthesis of Parallel Algorithms, pp. 115–194, Morgan
+Kaufmann, 1993. https://www.cs.cmu.edu/~glmiller/Publications/Papers/ReMiMo93.pdf
+
+## Data-Parallel Operations on Syntax Trees
+
+Matching parentheses can be done in parallel by computing nesting
+depths with a scan and then using previous smaller or equal element
+to find each closing parenthesis's match (see [this blog
+post](https://liljedue.dk/blog/parallel-parentheses-matching/)).
+Similar techniques can be used to implement operations on abstract
+syntax trees in parallel, working on a flat representation of the
+tree, e.g. for a small language like:
+
+```futhark
+type vname = i64  -- name of a variable
+type e = i64      -- index of a subexpression
+
+type exp =
+    #num i64
+  | #var vname
+  | #add e e
+  | #mul e e
+  | #let vname e e  -- let x = e1 in e2
+```
+
+where a program is an array `[n]exp`.  This project is about
+implementing a few operations on such syntax trees in Futhark.
+Examples are:
+
+* Name resolution: matching each use of a variable with the nearest
+  enclosing binder of the same name, e.g. using previous smaller
+  element, detecting unbound variables, and possibly converting the
+  program to de Bruijn indices.
+
+* Pretty printing: producing the formatted program as a string, e.g.
+  building on [this blog
+  post](https://futhark-lang.org/blog/2026-06-18-data-parallel-pretty-printing.html).
+
+* Type inference: if the language is extended with more types, e.g.
+  booleans or functions, constraints can be generated for every node
+  in parallel and solved using a parallel
+  [union-find](https://github.com/diku-dk/containers/blob/main/lib/github.com/diku-dk/containers/set/unionfind.fut).
+  Note that the time complexities stated in the union-find
+  documentation may not be correct.
+
+* An operation of your own choice, e.g. constant folding or evaluating
+  the program.
+
+You should evaluate the performance of your implementations against
+simple sequential implementations.
