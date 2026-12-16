@@ -204,3 +204,37 @@ and Practical Linear-Work Parallel Algorithm for Connectivity. In
 Proceedings of the 26th ACM Symposium on Parallelism in Algorithms and
 Architectures (SPAA '14), 143–153.
 https://doi.org/10.1145/2612669.2612692
+
+## Parallel Tree Contraction Library
+
+Parallel tree contraction [1] is a general technique for computing on
+trees in parallel, by repeatedly removing leaves (RAKE) and shortening
+chains (COMPRESS) until only the root is left.  Many tree problems can
+be solved this way, as long as the partially applied operations can be
+represented as data and composed.  Examples include evaluating
+arithmetic expressions, computing the height of every vertex, finding
+the maximum value among each vertex's ancestors, maximum independent
+set on trees, and as a building block in graph algorithms such as
+biconnectivity.
+
+This project is about making a Futhark library for parallel tree
+contraction, parameterised over such a class of functions, e.g.
+something like:
+
+```futhark
+module type unary_class = {
+  type v
+  type f  -- data representation of v -> v
+  val compose : f -> f -> f
+  val apply : f -> v -> v
+  ...
+}
+```
+
+The library should be demonstrated on a few of these applications and
+benchmarked.
+
+[1] Margaret Reid-Miller, Gary L. Miller, and Francesmary
+Modugno. List Ranking and Parallel Tree Contraction. In John Reif,
+editor, Synthesis of Parallel Algorithms, pp. 115–194, Morgan
+Kaufmann, 1993. https://www.cs.cmu.edu/~glmiller/Publications/Papers/ReMiMo93.pdf
